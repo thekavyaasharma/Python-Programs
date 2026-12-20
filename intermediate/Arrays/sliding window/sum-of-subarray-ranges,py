@@ -1,0 +1,22 @@
+# 2104. Sum of Subarray Ranges - Medium
+class Solution:
+    def subArrayRanges(self, nums: list[int]) -> int:
+        res = 0
+        n= len(nums)
+        for i in range(n):
+            ar = [nums[i]]
+            mx = max(ar)
+            mn = min(ar)
+            for j in range(i+1,n):
+                ar.append(nums[j])
+                if mn > nums[j]:
+                    mn = nums[j]
+                elif mx < nums[j]:
+                    mx = nums[j]
+                res += mx-mn
+        return res
+
+                
+
+
+        
